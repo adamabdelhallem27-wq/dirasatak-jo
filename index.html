@@ -19,7 +19,7 @@
       --warn: #eab308;
       --border: #334155;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
@@ -232,6 +232,34 @@
     .modal-box h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.15rem; }
     .modal-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
     .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .welcome-tag {
+      display: inline-block;
+      background: #172554;
+      color: #93c5fd;
+      border: 1px solid #1d4ed8;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .welcome-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+    .welcome-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
     .quote-box {
       margin-top: 12px;
       padding: 12px;
@@ -402,6 +430,27 @@
     <div class="footer">دِراستَك — التنافس المباشر يعتمد على قاعدة البيانات المربوطة، والمهام والتحديات والسلسلة محفوظة على جهازك.</div>
   </div>
 
+  <!-- صفحة ترحيب عند الدخول -->
+  <div id="welcomeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-box">
+      <span class="welcome-tag">دِراستَك • dirasatak-jo</span>
+      <h3 id="welcomeTitle">أهلاً بك في مساحة تركيزك</h3>
+      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك في غرف أرقام خاصة أو في التنافس العام.</p>
+      <div class="welcome-fields">
+        <input id="welcomeNameInput" type="text" maxlength="24" placeholder="اسم المستخدم (اختياري، مثال: adam_jo)" />
+        <input id="welcomeGoalInput" type="text" maxlength="70" placeholder="هدف جلستك اليوم (اختياري)" />
+      </div>
+      <div class="modal-actions">
+        <button id="welcomeStartBtn" class="btn-green" type="button">ابدأ الآن</button>
+        <button id="welcomeSkipBtn" class="btn-gray" type="button">تخطّي</button>
+      </div>
+      <label class="welcome-check" for="welcomeDontShowAgain">
+        <input id="welcomeDontShowAgain" type="checkbox" />
+        <span>عدم إظهار شاشة الترحيب تلقائياً في الزيارات القادمة</span>
+      </label>
+    </div>
+  </div>
+
   <!-- نافذة تنبيه بعد 20 دقيقة خارج التبويب -->
   <div id="awayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -435,22 +484,23 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
   <script>
-    // 1) ضع رابط Realtime Database الخاص بمشروعك هنا:
+    // 1) رابط Realtime Database الخاص بمشروعك:
     const FIREBASE_DB_URL = "https://dirasatak-jo-default-rtdb.firebaseio.com";
 
-    // 2) ضع بيانات مشروعك من Firebase Console -> Project settings -> General -> Your apps:
+    // 2) بيانات مشروعك من Firebase Console -> Project settings -> General -> Your apps:
     const FIREBASE_WEB_CONFIG = {
-      apiKey: "PUT_YOUR_FIREBASE_API_KEY_HERE",
+      apiKey: "AIzaSyD6GTl8xAbsexbeC-qKEs97ZPDvx2eqld0",
       authDomain: "dirasatak-jo.firebaseapp.com",
       databaseURL: FIREBASE_DB_URL,
       projectId: "dirasatak-jo",
-      appId: "PUT_YOUR_FIREBASE_APP_ID_HERE"
+      appId: "1:91805182683:web:30ee989ecf8e71f8f5fafe"
     };
 
     const MAX_SESSION_MINUTES = 180;
     const AWAY_CHECK_MS = 20 * 60 * 1000;
     const ROOM_CODE_REGEX = /^\d{5,6}$/;
     const ACTIVE_HEARTBEAT_MS = 60 * 1000;
+    const HIDE_WELCOME_KEY = "dirasatak_hide_welcome";
 
     const TIME_QUOTES = [
       "«الوقت كالسيف إن لم تقطعه قطعك» — خطوة صغيرة الآن أفضل من تأجيل طويل يثقل كاهلك لاحقاً.",
@@ -533,6 +583,13 @@
     const leaderboardBody = document.getElementById("leaderboardBody");
     const boardNote = document.getElementById("boardNote");
     const refreshBoardBtn = document.getElementById("refreshBoardBtn");
+
+    const welcomeModal = document.getElementById("welcomeModal");
+    const welcomeNameInput = document.getElementById("welcomeNameInput");
+    const welcomeGoalInput = document.getElementById("welcomeGoalInput");
+    const welcomeStartBtn = document.getElementById("welcomeStartBtn");
+    const welcomeSkipBtn = document.getElementById("welcomeSkipBtn");
+    const welcomeDontShowAgain = document.getElementById("welcomeDontShowAgain");
 
     const awayModal = document.getElementById("awayModal");
     const modalContinueBtn = document.getElementById("modalContinueBtn");
@@ -731,6 +788,39 @@
     playerNameInput.addEventListener("input", () => {
       localStorage.setItem("dirasatak_name", playerNameInput.value.trim());
     });
+
+    // --- صفحة الترحيب ---
+    function closeWelcomeModal() {
+      if (welcomeDontShowAgain.checked) {
+        localStorage.setItem(HIDE_WELCOME_KEY, "1");
+      }
+      welcomeModal.classList.remove("show");
+    }
+
+    welcomeStartBtn.addEventListener("click", () => {
+      const nameVal = welcomeNameInput.value.trim();
+      const goalVal = welcomeGoalInput.value.trim();
+      if (nameVal) {
+        playerNameInput.value = nameVal;
+        localStorage.setItem("dirasatak_name", nameVal);
+      }
+      if (goalVal) {
+        sessionGoalInput.value = goalVal;
+      }
+      closeWelcomeModal();
+      if (nameVal) {
+        startTimer();
+      }
+    });
+
+    welcomeSkipBtn.addEventListener("click", closeWelcomeModal);
+
+    function initWelcomeModal() {
+      if (localStorage.getItem(HIDE_WELCOME_KEY) === "1") return;
+      welcomeNameInput.value = playerNameInput.value.trim();
+      welcomeGoalInput.value = sessionGoalInput.value.trim();
+      welcomeModal.classList.add("show");
+    }
 
     function formatTime(sec) {
       const safeSec = Math.max(0, Math.floor(sec));
@@ -1281,6 +1371,7 @@
     renderChallenges();
     saveAndRenderTasks();
     loadLeaderboard();
+    initWelcomeModal();
   </script>
 </body>
 </html>
