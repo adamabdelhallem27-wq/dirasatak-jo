@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>dirasatak-jo | دراستك — مؤقت الدراسة ولوحة المتصدرين</title>
-<meta name="description" content="dirasatak-jo (دراستك) - منصة مؤقت الدراسة والتنافس المباشر ولوحة المتصدرين لطلاب التوجيهي والدراسة الجماعية." />
-<meta name="keywords" content="dirasatak-jo, dirasatak, دراستك, مؤقت دراسة, توجيهي, لوحة المتصدرين" />
+  <title>dirasatak-jo | دراستك — مؤقت الدراسة ولوحة المتصدرين</title>
+  <meta name="description" content="dirasatak-jo (دراستك) - منصة مؤقت الدراسة والتنافس المباشر ولوحة المتصدرين لطلاب التوجيهي والدراسة الجماعية." />
+  <meta name="keywords" content="dirasatak-jo, dirasatak, دراستك, مؤقت دراسة, توجيهي, لوحة المتصدرين" />
   <style>
     :root {
       --bg: #0f172a;
@@ -16,6 +16,7 @@
       --primary: #38bdf8;
       --accent: #22c55e;
       --danger: #ef4444;
+      --warn: #eab308;
       --border: #334155;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -27,7 +28,7 @@
       display: flex;
       justify-content: center;
     }
-    .app { width: 100%; max-width: 680px; }
+    .app { width: 100%; max-width: 720px; }
     .header { text-align: center; margin-bottom: 18px; }
     .header h1 { margin: 0; color: var(--primary); font-size: 2rem; }
     .header p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
@@ -69,14 +70,30 @@
     button:hover { opacity: 0.9; }
     .btn-green { background: var(--accent); color: #052e16; }
     .btn-gray { background: #475569; }
+    .btn-warn { background: var(--warn); color: #1c1917; }
+    .btn-google { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
     .btn-red { background: var(--danger); padding: 6px 10px; font-size: 0.82rem; }
+
+    .auth-box {
+      background: var(--card-2);
+      border: 1px solid #263244;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .auth-status {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
 
     .presets { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
     .preset-btn { background: #334155; color: var(--text); }
     .preset-btn.active { background: var(--primary); color: #082f49; }
 
-    .custom-time { display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 10px; }
-    .custom-time input { width: 110px; text-align: center; }
+    .custom-time { display: flex; gap: 8px; justify-content: center; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .custom-time input { width: 150px; text-align: center; }
 
     .timer-display {
       text-align: center;
@@ -87,11 +104,73 @@
       font-variant-numeric: tabular-nums;
     }
     .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .status-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+    .status-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 10px; line-height: 1.5; }
 
     .mode-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .mode-btn { flex: 1; min-width: 130px; background: #334155; }
     .mode-btn.active { background: var(--accent); color: #052e16; }
+
+    .room-panel {
+      background: var(--card-2);
+      border: 1px solid #263244;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #172554;
+      color: #93c5fd;
+      border: 1px solid #1d4ed8;
+    }
+    .badge-gold {
+      background: #422006;
+      color: #fde047;
+      border-color: #a16207;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 6px;
+    }
+
+    .challenge-item {
+      background: var(--card-2);
+      border: 1px solid #263244;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .challenge-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td {
@@ -129,6 +208,42 @@
     .task-text { cursor: pointer; flex: 1; }
     .task-done { text-decoration: line-through; color: var(--muted); }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.15rem; }
+    .modal-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .quote-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid #334155;
+      color: #fde68a;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: none;
+    }
+
     .footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
   </style>
 </head>
@@ -136,36 +251,77 @@
   <div class="app">
     <div class="header">
       <h1>دِراستَك</h1>
-      <p>حدّد وقتك، ابدأ جلستك، وتنافس مع الآخرين أو ضمن كود خاص</p>
+      <p>حدّد وقتك (حتى 3 ساعات)، ابدأ جلستك، وتنافس مع الآخرين أو في غرفة أرقام خاصة</p>
     </div>
 
-    <!-- بطاقة الهوية ونوع التنافس -->
+    <!-- بطاقة الهوية وتسجيل الدخول ونوع التنافس -->
     <div class="card">
-      <h2 class="card-title">1. بياناتك ونوع التنافس</h2>
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="playerName" class="grow" type="text" maxlength="24" placeholder="اكتب اسمك (مثال: آدم)" />
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <h2 class="card-title" style="margin: 0;">1. حسابك واسم المستخدم ونوع التنافس</h2>
+        <div class="row" style="gap: 6px;">
+          <span id="streakBadge" class="badge-pill">سلسلة: 0 يوم</span>
+          <span id="userBadgeDisplay" class="badge-pill">أقل من 10 ساعات</span>
+        </div>
       </div>
+
+      <div class="auth-box">
+        <div class="row" style="justify-content: space-between;">
+          <button id="googleSignInBtn" class="btn-google" type="button">تسجيل الدخول بحساب جوجل</button>
+          <button id="googleSignOutBtn" class="btn-gray" type="button" style="display: none;">تسجيل الخروج</button>
+        </div>
+        <div id="authStatusText" class="auth-status">
+          يمكنك الربط بحساب جوجل لحفظ هويتك، أو كتابة اسم المستخدم الخاص بك مباشرة للظهور في التنافس.
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom: 10px;">
+        <input id="playerName" class="grow" type="text" maxlength="24" placeholder="اسم المستخدم الخاص في التنافس (مثال: adam_jo)" />
+      </div>
+
       <div class="mode-bar">
         <button id="publicModeBtn" class="mode-btn active" type="button">التنافس العام (الكل)</button>
-        <button id="roomModeBtn" class="mode-btn" type="button">غرفة بكود خاص</button>
+        <button id="roomModeBtn" class="mode-btn" type="button">غرفة مع الزملاء (5 - 6 أرقام)</button>
       </div>
-      <div id="roomBox" class="row" style="display: none;">
-        <input id="roomCodeInput" class="grow" type="text" maxlength="20" placeholder="اكتب كود الغرفة (مثال: JORDAN26)" />
-        <button id="joinRoomBtn" type="button">دخول الغرفة</button>
+
+      <div id="roomBox" class="room-panel" style="display: none;">
+        <div class="row" style="margin-bottom: 8px;">
+          <input
+            id="roomCodeInput"
+            class="grow"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="رقم الغرفة (5 أو 6 أرقام، مثال: 48291)"
+          />
+          <button id="generateCodeBtn" class="btn-gray" type="button">توليد رقم</button>
+        </div>
+        <div class="row">
+          <button id="createRoomBtn" class="btn-green" type="button">إنشاء غرفة جديدة</button>
+          <button id="joinRoomBtn" type="button">دخول غرفة موجودة</button>
+        </div>
+        <div id="roomHint" class="auth-status">
+          كود الغرفة يجب أن يكون من 5 أو 6 أرقام فقط، ولا يُسمح بإنشاء غرفة بكود مستخدم مسبقاً.
+        </div>
       </div>
+
       <div id="activeArenaLabel" class="status-note">المنافسة الحالية: التنافس العام المفتوح</div>
     </div>
 
     <!-- بطاقة المؤقت -->
     <div class="card">
-      <h2 class="card-title">2. مؤقت الجلسة</h2>
+      <h2 class="card-title">2. مؤقت الجلسة (الحد الأقصى 3 ساعات)</h2>
+      <div class="row" style="margin-bottom: 12px;">
+        <input id="sessionGoalInput" class="grow" type="text" maxlength="70" placeholder="هدف الجلسة (اختياري، مثال: مراجعة فصل الكيمياء)" />
+      </div>
       <div class="presets">
         <button class="preset-btn active" data-min="25" type="button">25 دقيقة</button>
         <button class="preset-btn" data-min="45" type="button">45 دقيقة</button>
         <button class="preset-btn" data-min="60" type="button">60 دقيقة</button>
+        <button class="preset-btn" data-min="120" type="button">ساعتان (120 د)</button>
+        <button class="preset-btn" data-min="180" type="button">3 ساعات (180 د)</button>
       </div>
       <div class="custom-time">
-        <input id="customMinutes" type="number" min="1" max="300" placeholder="دقائق مخصصة" />
+        <input id="customMinutes" type="number" min="1" max="180" placeholder="دقائق (1 إلى 180)" />
         <button id="setCustomBtn" class="btn-gray" type="button">تطبيق الوقت</button>
       </div>
 
@@ -174,15 +330,46 @@
       <div class="controls">
         <button id="startPauseBtn" class="btn-green" type="button">ابدأ</button>
         <button id="resetBtn" class="btn-gray" type="button">إعادة</button>
-        <button id="finishNowBtn" type="button">إنهاء واحتساب الجلسة</button>
+        <button id="finishNowBtn" type="button">إنهاء وتقييم الجلسة</button>
       </div>
-      <div id="timerStatus" class="status-note">اختر وقتك واضغط ابدأ. عند انتهاء الجلسة تُضاف دقائقك للترتيب تلقائياً.</div>
+      <div id="timerStatus" class="status-note">
+        المؤقت يكمل العد حتى لو غيّرت التبويب. إذا بقيت خارج التبويب 20 دقيقة سيصلك تنبيه لطيف.
+      </div>
+    </div>
+
+    <!-- التحديات والأوسمة -->
+    <div class="card">
+      <h2 class="card-title">3. التحديات وأوسمة كل 10 ساعات</h2>
+
+      <div class="challenge-item">
+        <div class="challenge-top">
+          <span><strong>تحدي اليوم:</strong> أتمم 60 دقيقة دراسة اليوم</span>
+          <span id="dailyChallengeText">0 / 60 د</span>
+        </div>
+        <div class="progress-track">
+          <div id="dailyProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="challenge-item" style="margin-bottom: 0;">
+        <div class="challenge-top">
+          <span><strong>تحدي الأسبوع:</strong> أتمم 300 دقيقة (5 ساعات) هذا الأسبوع</span>
+          <span id="weeklyChallengeText">0 / 300 د</span>
+        </div>
+        <div class="progress-track">
+          <div id="weeklyProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="status-note" style="text-align: right;">
+        تُمنح الأوسمة تلقائياً عند بلوغ كل 10 ساعات إجمالية (10س، 20س، 30س...)، وتزيد السلسلة اليومية مع كل يوم تدرس فيه.
+      </div>
     </div>
 
     <!-- لوحة التنافس -->
     <div class="card">
       <div class="row" style="justify-content: space-between; margin-bottom: 6px;">
-        <h2 class="card-title" style="margin: 0;">3. لوحة المتصدرين المباشرة</h2>
+        <h2 class="card-title" style="margin: 0;">4. لوحة المتصدرين المباشرة</h2>
         <button id="refreshBoardBtn" class="btn-gray" type="button">تحديث</button>
       </div>
       <div id="boardNote" class="status-note" style="text-align: right; margin-top: 0;"></div>
@@ -190,20 +377,21 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>المشارك</th>
+            <th>اسم المستخدم</th>
+            <th>الوسام</th>
             <th>إجمالي الدقائق</th>
             <th>الجلسات</th>
           </tr>
         </thead>
         <tbody id="leaderboardBody">
-          <tr><td colspan="4" style="text-align:center; color: var(--muted);">جاري تحميل النتائج...</td></tr>
+          <tr><td colspan="5" style="text-align:center; color: var(--muted);">جاري تحميل النتائج...</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- قائمة مهام شخصية -->
     <div class="card">
-      <h2 class="card-title">4. مهام الجلسة الحالية</h2>
+      <h2 class="card-title">5. مهام الجلسة الحالية</h2>
       <div class="row">
         <input id="taskInput" class="grow" type="text" maxlength="80" placeholder="اكتب مهمة تريد إنجازها..." />
         <button id="addTaskBtn" type="button">إضافة</button>
@@ -211,31 +399,124 @@
       <ul id="taskList" class="task-list"></ul>
     </div>
 
-    <div class="footer">دِراستَك — التنافس المباشر يعتمد على قاعدة البيانات المربوطة، والمهام محفوظة محلياً على جهازك.</div>
+    <div class="footer">دِراستَك — التنافس المباشر يعتمد على قاعدة البيانات المربوطة، والمهام والتحديات والسلسلة محفوظة على جهازك.</div>
   </div>
 
+  <!-- نافذة تنبيه بعد 20 دقيقة خارج التبويب -->
+  <div id="awayModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>مرّت 20 دقيقة خارج تبويب المؤقت</h3>
+      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب (مثل حصة أو تصميم أو شغل)؟ اختر ما يناسبك:</p>
+      <div class="modal-actions">
+        <button id="modalContinueBtn" class="btn-green" type="button">أكمل (أتابع الدراسة)</button>
+        <button id="modalExternalFocusBtn" class="btn-warn" type="button">مركز برا التبويب (حصة / تصميم / شغل)</button>
+        <button id="modalPauseBtn" class="btn-gray" type="button">إيقاف المؤقت الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عند انتهاء الوقت أو إنهاء الجلسة -->
+  <div id="completionModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="completionTitle">انتهى وقت الجلسة!</h3>
+      <p id="completionSubtitle">ماذا أنجزت خلال هذه الجلسة؟ اختر لتحديد النقاط المستحقة:</p>
+      <div id="completionActions" class="modal-actions">
+        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (يُحسب كل الوقت)</button>
+        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (يُحسب نصف الوقت)</button>
+        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (لا يُحسب أي وقت)</button>
+      </div>
+      <div id="wisdomBox" class="quote-box"></div>
+      <button id="closeWisdomBtn" class="btn-gray" type="button" style="display: none; margin-top: 12px; width: 100%;">إغلاق ومتابعة</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
   <script>
-    // ضع رابط Realtime Database الخاص بمشروعك على Firebase هنا بدون شرطة مائلة في النهاية:
-    // مثال: "https://dirasatak-jo-default-rtdb.firebaseio.com"
-    const FIREBASE_DB_URL = "PUT_YOUR_FIREBASE_DATABASE_URL_HERE";
+    // 1) ضع رابط Realtime Database الخاص بمشروعك هنا:
+    const FIREBASE_DB_URL = "https://dirasatak-jo-default-rtdb.firebaseio.com";
+
+    // 2) ضع بيانات مشروعك من Firebase Console -> Project settings -> General -> Your apps:
+    const FIREBASE_WEB_CONFIG = {
+      apiKey: "PUT_YOUR_FIREBASE_API_KEY_HERE",
+      authDomain: "dirasatak-jo.firebaseapp.com",
+      databaseURL: FIREBASE_DB_URL,
+      projectId: "dirasatak-jo",
+      appId: "PUT_YOUR_FIREBASE_APP_ID_HERE"
+    };
+
+    const MAX_SESSION_MINUTES = 180;
+    const AWAY_CHECK_MS = 20 * 60 * 1000;
+    const ROOM_CODE_REGEX = /^\d{5,6}$/;
+    const ACTIVE_HEARTBEAT_MS = 60 * 1000;
+
+    const TIME_QUOTES = [
+      "«الوقت كالسيف إن لم تقطعه قطعك» — خطوة صغيرة الآن أفضل من تأجيل طويل يثقل كاهلك لاحقاً.",
+      "التأجيل يسرق راحة البال؛ ابدأ بخمس دقائق فقط لتكسر حاجز البداية.",
+      "ساعاتك اليوم هي رصيدك الحقيقي غداً؛ لا تفرّط بدقيقة يمكن أن تقرّبك من هدفك.",
+      "من يظن أن لديه متسعاً من الوقت دائماً يقع في فخ التسويف؛ اجعل لوقتك قيمة واضحة.",
+      "الإنجاز الحقيقي لا يحتاج إلى وقت خارق، بل إلى استمرارية صادقة وابتعاد عن التأجيل."
+    ];
+
+    // --- تهيئة Firebase Auth ---
+    let firebaseAuth = null;
+    let googleUser = null;
+
+    function isAuthConfigured() {
+      return (
+        typeof firebase !== "undefined" &&
+        FIREBASE_WEB_CONFIG.apiKey &&
+        !FIREBASE_WEB_CONFIG.apiKey.includes("PUT_YOUR_FIREBASE_API_KEY_HERE")
+      );
+    }
+
+    if (isAuthConfigured()) {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_WEB_CONFIG);
+        }
+        firebaseAuth = firebase.auth();
+      } catch (e) {
+        firebaseAuth = null;
+      }
+    }
 
     // --- الحالة العامة ---
     let selectedMinutes = 25;
     let remainingSeconds = selectedMinutes * 60;
     let intervalId = null;
     let isRunning = false;
+    let endTimestamp = null;
 
-    let mode = "public"; // "public" أو "room"
+    let hiddenSince = null;
+    let awayPromptShownForCurrentAbsence = false;
+    let externalFocusActive = false;
+
+    let pendingSessionMinutes = 0;
+
+    let mode = "public";
     let roomCode = "";
 
+    const googleSignInBtn = document.getElementById("googleSignInBtn");
+    const googleSignOutBtn = document.getElementById("googleSignOutBtn");
+    const authStatusText = document.getElementById("authStatusText");
+
     const playerNameInput = document.getElementById("playerName");
+    const streakBadge = document.getElementById("streakBadge");
+    const userBadgeDisplay = document.getElementById("userBadgeDisplay");
     const publicModeBtn = document.getElementById("publicModeBtn");
     const roomModeBtn = document.getElementById("roomModeBtn");
     const roomBox = document.getElementById("roomBox");
     const roomCodeInput = document.getElementById("roomCodeInput");
+    const generateCodeBtn = document.getElementById("generateCodeBtn");
+    const createRoomBtn = document.getElementById("createRoomBtn");
     const joinRoomBtn = document.getElementById("joinRoomBtn");
+    const roomHint = document.getElementById("roomHint");
     const activeArenaLabel = document.getElementById("activeArenaLabel");
 
+    const sessionGoalInput = document.getElementById("sessionGoalInput");
     const timerDisplay = document.getElementById("timerDisplay");
     const startPauseBtn = document.getElementById("startPauseBtn");
     const resetBtn = document.getElementById("resetBtn");
@@ -244,19 +525,217 @@
     const customMinutesInput = document.getElementById("customMinutes");
     const setCustomBtn = document.getElementById("setCustomBtn");
 
+    const dailyChallengeText = document.getElementById("dailyChallengeText");
+    const weeklyChallengeText = document.getElementById("weeklyChallengeText");
+    const dailyProgressBar = document.getElementById("dailyProgressBar");
+    const weeklyProgressBar = document.getElementById("weeklyProgressBar");
+
     const leaderboardBody = document.getElementById("leaderboardBody");
     const boardNote = document.getElementById("boardNote");
     const refreshBoardBtn = document.getElementById("refreshBoardBtn");
 
-    // استرجاع الاسم المحفوظ
+    const awayModal = document.getElementById("awayModal");
+    const modalContinueBtn = document.getElementById("modalContinueBtn");
+    const modalExternalFocusBtn = document.getElementById("modalExternalFocusBtn");
+    const modalPauseBtn = document.getElementById("modalPauseBtn");
+
+    const completionModal = document.getElementById("completionModal");
+    const completionTitle = document.getElementById("completionTitle");
+    const completionSubtitle = document.getElementById("completionSubtitle");
+    const completionActions = document.getElementById("completionActions");
+    const completeFullBtn = document.getElementById("completeFullBtn");
+    const completeHalfBtn = document.getElementById("completeHalfBtn");
+    const completeNoneBtn = document.getElementById("completeNoneBtn");
+    const wisdomBox = document.getElementById("wisdomBox");
+    const closeWisdomBtn = document.getElementById("closeWisdomBtn");
+
+    // --- صوت هادئ عند انتهاء الوقت ---
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.28);
+
+          const startT = ctx.currentTime + idx * 0.28;
+          gain.gain.setValueAtTime(0.0001, startT);
+          gain.gain.exponentialRampToValueAtTime(0.06, startT + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startT + 0.75);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startT);
+          osc.stop(startT + 0.8);
+        });
+      } catch (e) {}
+    }
+
+    // --- تسجيل الدخول بحساب جوجل ---
+    function updateAuthUI() {
+      if (googleUser) {
+        googleSignInBtn.style.display = "none";
+        googleSignOutBtn.style.display = "inline-block";
+        authStatusText.textContent = `مربوط بحساب جوجل: ${googleUser.email || googleUser.displayName || "حساب نشط"} — اسم المستخدم الظاهر في التنافس هو ما تكتبه بالأسفل.`;
+      } else {
+        googleSignInBtn.style.display = "inline-block";
+        googleSignOutBtn.style.display = "none";
+        authStatusText.textContent = isAuthConfigured()
+          ? "يمكنك تسجيل الدخول بحساب جوجل لربط هويتك، ثم تحديد اسم المستخدم الخاص بك في التنافس."
+          : "ملاحظة: أضف apiKey و appId في FIREBASE_WEB_CONFIG لتفعيل زر جوجل؛ ويعمل اسم المستخدم مباشرة الآن.";
+      }
+    }
+
+    googleSignInBtn.addEventListener("click", async () => {
+      if (!firebaseAuth) {
+        authStatusText.textContent = "أضف بيانات مشروعك داخل FIREBASE_WEB_CONFIG وفعّل Google Sign-In في Firebase Console أولاً.";
+        return;
+      }
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const result = await firebaseAuth.signInWithPopup(provider);
+        googleUser = result.user;
+        if (!playerNameInput.value.trim() && googleUser.displayName) {
+          const suggested = googleUser.displayName.trim().slice(0, 24);
+          playerNameInput.value = suggested;
+          localStorage.setItem("dirasatak_name", suggested);
+        }
+        updateAuthUI();
+        loadLeaderboard();
+      } catch (err) {
+        authStatusText.textContent = "تعذر تسجيل الدخول بحساب جوجل؛ تأكد من تفعيل Google في Authentication وAuthorized domains.";
+      }
+    });
+
+    googleSignOutBtn.addEventListener("click", async () => {
+      if (firebaseAuth && googleUser) {
+        await firebaseAuth.signOut();
+      }
+      googleUser = null;
+      updateAuthUI();
+    });
+
+    if (firebaseAuth) {
+      firebaseAuth.onAuthStateChanged(user => {
+        googleUser = user || null;
+        updateAuthUI();
+      });
+    }
+
+    // --- الأوسمة كل 10 ساعات ---
+    function getBadgeInfo(totalMinutes) {
+      const mins = Number(totalMinutes) || 0;
+      const tiers = Math.floor(mins / 600);
+      if (tiers <= 0) {
+        return { label: "أقل من 10 ساعات", isGold: false };
+      }
+      const hours = tiers * 10;
+      return { label: `وسام ${hours} ساعة`, isGold: true };
+    }
+
+    function updateMyBadgeFromMinutes(totalMinutes) {
+      const info = getBadgeInfo(totalMinutes);
+      userBadgeDisplay.textContent = info.label;
+      userBadgeDisplay.classList.toggle("badge-gold", info.isGold);
+    }
+
+    // --- التحديات وسلسلة الأيام المتتالية (Streak) ---
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getWeekKey() {
+      const d = new Date();
+      const day = d.getDay();
+      const diffToSunday = d.getDate() - day;
+      const sunday = new Date(d.getFullYear(), d.getMonth(), diffToSunday);
+      return `${sunday.getFullYear()}-${String(sunday.getMonth() + 1).padStart(2, "0")}-${String(sunday.getDate()).padStart(2, "0")}`;
+    }
+
+    function getStreakData() {
+      const saved = JSON.parse(localStorage.getItem("dirasatak_streak") || "{}");
+      const todayKey = getTodayKey();
+      const yesterdayKey = getYesterdayKey();
+      let count = Number(saved.count) || 0;
+      if (saved.lastDay && saved.lastDay !== todayKey && saved.lastDay !== yesterdayKey) {
+        count = 0;
+      }
+      return { count, lastDay: saved.lastDay || null };
+    }
+
+    function recordStudyDayForStreak() {
+      const todayKey = getTodayKey();
+      const yesterdayKey = getYesterdayKey();
+      const current = getStreakData();
+      if (current.lastDay === todayKey) return current.count;
+
+      const nextCount = current.lastDay === yesterdayKey ? current.count + 1 : 1;
+      localStorage.setItem("dirasatak_streak", JSON.stringify({ count: nextCount, lastDay: todayKey }));
+      renderStreak();
+      return nextCount;
+    }
+
+    function renderStreak() {
+      const { count } = getStreakData();
+      streakBadge.textContent = `سلسلة: ${count} ${count === 1 ? "يوم" : "أيام"}`;
+      streakBadge.classList.toggle("badge-gold", count >= 3);
+    }
+
+    function getChallengeProgress() {
+      const saved = JSON.parse(localStorage.getItem("dirasatak_challenges") || "{}");
+      const todayKey = getTodayKey();
+      const weekKey = getWeekKey();
+      const dailyMins = saved.dayKey === todayKey ? Number(saved.dailyMins) || 0 : 0;
+      const weeklyMins = saved.weekKey === weekKey ? Number(saved.weeklyMins) || 0 : 0;
+      return { dailyMins, weeklyMins, dayKey: todayKey, weekKey };
+    }
+
+    function addMinutesToChallenges(mins) {
+      if (mins <= 0) return;
+      const current = getChallengeProgress();
+      const updated = {
+        dayKey: getTodayKey(),
+        weekKey: getWeekKey(),
+        dailyMins: current.dailyMins + mins,
+        weeklyMins: current.weeklyMins + mins
+      };
+      localStorage.setItem("dirasatak_challenges", JSON.stringify(updated));
+      recordStudyDayForStreak();
+      renderChallenges();
+    }
+
+    function renderChallenges() {
+      const { dailyMins, weeklyMins } = getChallengeProgress();
+      const dailyGoal = 60;
+      const weeklyGoal = 300;
+
+      dailyChallengeText.textContent = `${dailyMins} / ${dailyGoal} د`;
+      weeklyChallengeText.textContent = `${weeklyMins} / ${weeklyGoal} د`;
+
+      dailyProgressBar.style.width = `${Math.min(100, Math.round((dailyMins / dailyGoal) * 100))}%`;
+      weeklyProgressBar.style.width = `${Math.min(100, Math.round((weeklyMins / weeklyGoal) * 100))}%`;
+    }
+
     playerNameInput.value = localStorage.getItem("dirasatak_name") || "";
     playerNameInput.addEventListener("input", () => {
       localStorage.setItem("dirasatak_name", playerNameInput.value.trim());
     });
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
+      const safeSec = Math.max(0, Math.floor(sec));
+      const m = Math.floor(safeSec / 60);
+      const s = safeSec % 60;
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
@@ -265,23 +744,34 @@
     }
 
     function setDurationMinutes(mins) {
+      const clamped = Math.min(MAX_SESSION_MINUTES, Math.max(1, mins));
       pauseTimer();
-      selectedMinutes = mins;
-      remainingSeconds = mins * 60;
+      selectedMinutes = clamped;
+      remainingSeconds = clamped * 60;
+      externalFocusActive = false;
       renderTimer();
       document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.classList.toggle("active", Number(btn.dataset.min) === mins);
+        btn.classList.toggle("active", Number(btn.dataset.min) === clamped);
       });
     }
 
     document.querySelectorAll(".preset-btn").forEach(btn => {
-      btn.addEventListener("click", () => setDurationMinutes(Number(btn.dataset.min)));
+      btn.addEventListener("click", () => {
+        setDurationMinutes(Number(btn.dataset.min));
+        timerStatus.textContent = `تم ضبط المؤقت على ${selectedMinutes} دقيقة.`;
+      });
     });
 
     setCustomBtn.addEventListener("click", () => {
       const val = parseInt(customMinutesInput.value, 10);
-      if (!val || val < 1 || val > 300) {
-        timerStatus.textContent = "أدخل عدداً صحيحاً من الدقائق بين 1 و 300.";
+      if (!val || val < 1) {
+        timerStatus.textContent = "أدخل عدداً صحيحاً من الدقائق من 1 إلى 180.";
+        return;
+      }
+      if (val > MAX_SESSION_MINUTES) {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        setDurationMinutes(MAX_SESSION_MINUTES);
+        timerStatus.textContent = "الحد الأقصى للجلسة الواحدة 3 ساعات (180 دقيقة)؛ تم ضبط الوقت على 180 دقيقة.";
         return;
       }
       document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
@@ -295,68 +785,291 @@
         intervalId = null;
       }
       isRunning = false;
+      endTimestamp = null;
       startPauseBtn.textContent = "ابدأ";
+    }
+
+    function openCompletionModal(sessionMinutes, isNaturalFinish) {
+      pendingSessionMinutes = Math.max(1, Math.min(MAX_SESSION_MINUTES, sessionMinutes));
+      const goalText = sessionGoalInput.value.trim();
+      completionTitle.textContent = isNaturalFinish ? "انتهى وقت الجلسة!" : "تقييم الجلسة الحالية";
+      completionSubtitle.textContent = goalText
+        ? `الهدف: «${goalText}» (${pendingSessionMinutes} دقيقة). اختر مستوى الإتمام:`
+        : `مدة الجلسة: ${pendingSessionMinutes} دقيقة. اختر مستوى إتمام المهمة:`;
+      completeFullBtn.textContent = `أتممت المهمة كاملة (يُحسب ${pendingSessionMinutes} د)`;
+      const halfMins = Math.max(1, Math.round(pendingSessionMinutes / 2));
+      completeHalfBtn.textContent = `أتممت نصفها (يُحسب ${halfMins} د)`;
+      completeNoneBtn.textContent = "لم أتممها (لا يُحسب أي وقت + حكمة)";
+
+      completionActions.style.display = "flex";
+      wisdomBox.style.display = "none";
+      wisdomBox.textContent = "";
+      closeWisdomBtn.style.display = "none";
+      completionModal.classList.add("show");
+    }
+
+    function syncTimerWithClock() {
+      if (!isRunning || !endTimestamp) return;
+      const diffSec = Math.ceil((endTimestamp - Date.now()) / 1000);
+      if (diffSec > 0) {
+        remainingSeconds = diffSec;
+        renderTimer();
+      } else {
+        remainingSeconds = 0;
+        renderTimer();
+        pauseTimer();
+        externalFocusActive = false;
+        playGentleChime();
+        openCompletionModal(selectedMinutes, true);
+        remainingSeconds = selectedMinutes * 60;
+        renderTimer();
+      }
     }
 
     function startTimer() {
       if (isRunning) return;
       if (!playerNameInput.value.trim()) {
-        timerStatus.textContent = "اكتب اسمك أولاً حتى تُحسب دقائقك في لوحة التنافس.";
+        timerStatus.textContent = "اكتب اسم المستخدم الخاص بك أولاً حتى تُحسب دقائقك في التنافس.";
         playerNameInput.focus();
         return;
       }
+      if (remainingSeconds <= 0) {
+        remainingSeconds = selectedMinutes * 60;
+      }
       isRunning = true;
+      endTimestamp = Date.now() + remainingSeconds * 1000;
       startPauseBtn.textContent = "إيقاف مؤقت";
-      timerStatus.textContent = "الجلسة جارية... ركّز ولا تخرج من الصفحة.";
-      intervalId = setInterval(() => {
-        if (remainingSeconds > 0) {
-          remainingSeconds -= 1;
-          renderTimer();
-        } else {
-          pauseTimer();
-          completeSession(selectedMinutes);
-          remainingSeconds = selectedMinutes * 60;
-          renderTimer();
-        }
-      }, 1000);
+      const goalText = sessionGoalInput.value.trim();
+      const goalPrefix = goalText ? `الهدف: «${goalText}» — ` : "";
+      timerStatus.textContent = externalFocusActive
+        ? `${goalPrefix}الجلسة مستمرة... أنت في وضع التركيز خارج التبويب.`
+        : `${goalPrefix}الجلسة جارية... يمكنك التنقل بين التبويبات براحتك والوقت مستمر.`;
+
+      sendPresenceHeartbeat();
+      if (intervalId) clearInterval(intervalId);
+      intervalId = setInterval(syncTimerWithClock, 500);
     }
 
     startPauseBtn.addEventListener("click", () => {
-      if (isRunning) pauseTimer();
-      else startTimer();
+      if (isRunning) {
+        pauseTimer();
+        externalFocusActive = false;
+        timerStatus.textContent = "تم إيقاف المؤقت مؤقتاً.";
+      } else {
+        startTimer();
+      }
     });
 
     resetBtn.addEventListener("click", () => {
       pauseTimer();
+      externalFocusActive = false;
       remainingSeconds = selectedMinutes * 60;
       renderTimer();
       timerStatus.textContent = "تمت إعادة ضبط المؤقت.";
     });
 
     finishNowBtn.addEventListener("click", () => {
+      syncTimerWithClock();
       const elapsedSeconds = Math.max(0, selectedMinutes * 60 - remainingSeconds);
-      const earnedMinutes = Math.max(1, Math.round(elapsedSeconds / 60) || selectedMinutes);
+      const earnedMinutes = Math.max(1, Math.min(selectedMinutes, Math.round(elapsedSeconds / 60) || selectedMinutes));
       pauseTimer();
-      completeSession(earnedMinutes);
+      externalFocusActive = false;
+      playGentleChime();
+      openCompletionModal(earnedMinutes, false);
       remainingSeconds = selectedMinutes * 60;
       renderTimer();
     });
 
-    // --- أوضاع التنافس (عام / كود خاص) ---
+    completeFullBtn.addEventListener("click", async () => {
+      completionModal.classList.remove("show");
+      await completeSession(pendingSessionMinutes);
+      if (pendingSessionMinutes >= 45) {
+        timerStatus.textContent += " 💡 نصيحة: خذ استراحة قصيرة 5 دقائق قبل جلستك التالية.";
+      }
+    });
+
+    completeHalfBtn.addEventListener("click", async () => {
+      completionModal.classList.remove("show");
+      const halfMins = Math.max(1, Math.round(pendingSessionMinutes / 2));
+      await completeSession(halfMins);
+    });
+
+    completeNoneBtn.addEventListener("click", () => {
+      const randomQuote = TIME_QUOTES[Math.floor(Math.random() * TIME_QUOTES.length)];
+      completionActions.style.display = "none";
+      wisdomBox.textContent = randomQuote;
+      wisdomBox.style.display = "block";
+      closeWisdomBtn.style.display = "inline-block";
+      timerStatus.textContent = "لم تُحتسب دقائق هذه الجلسة؛ خذ الحكمة وابدأ بتركيز أنقى في الجلسة القادمة.";
+    });
+
+    closeWisdomBtn.addEventListener("click", () => {
+      completionModal.classList.remove("show");
+    });
+
+    // --- مراقبة مغادرة التبويب والتنبيه بعد 20 دقيقة ---
+    function checkAwayDurationAndPrompt() {
+      if (!isRunning || !hiddenSince || awayPromptShownForCurrentAbsence) return;
+      const elapsedAway = Date.now() - hiddenSince;
+      if (elapsedAway >= AWAY_CHECK_MS) {
+        awayPromptShownForCurrentAbsence = true;
+        playGentleChime();
+        awayModal.classList.add("show");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (isRunning && !hiddenSince) {
+          hiddenSince = Date.now();
+          awayPromptShownForCurrentAbsence = false;
+        }
+      } else {
+        syncTimerWithClock();
+        checkAwayDurationAndPrompt();
+        hiddenSince = null;
+        awayPromptShownForCurrentAbsence = false;
+      }
+    });
+
+    setInterval(() => {
+      if (isRunning) {
+        syncTimerWithClock();
+        if (document.hidden) {
+          checkAwayDurationAndPrompt();
+        }
+      }
+    }, 15000);
+
+    modalContinueBtn.addEventListener("click", () => {
+      awayModal.classList.remove("show");
+      externalFocusActive = false;
+      timerStatus.textContent = "ممتاز! أكمل جلستك بكل تركيز.";
+    });
+
+    modalExternalFocusBtn.addEventListener("click", () => {
+      awayModal.classList.remove("show");
+      externalFocusActive = true;
+      timerStatus.textContent = "تم ضبط الحالة: مركز برا التبويب (حصة / تصميم / شغل) والمؤقت مستمر.";
+    });
+
+    modalPauseBtn.addEventListener("click", () => {
+      awayModal.classList.remove("show");
+      pauseTimer();
+      externalFocusActive = false;
+      timerStatus.textContent = "تم إيقاف المؤقت بناءً على اختيارك.";
+    });
+
+    // --- أوضاع التنافس (عام / غرفة أرقام 5-6 خانات غير متشابهة) ---
     function sanitizeKey(str) {
       return str.trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
     }
 
+    function isValidRoomCode(code) {
+      return ROOM_CODE_REGEX.test(String(code || "").trim());
+    }
+
+    function random5Or6DigitCode() {
+      const useSix = Math.random() < 0.5;
+      if (useSix) {
+        return String(Math.floor(100000 + Math.random() * 900000));
+      }
+      return String(Math.floor(10000 + Math.random() * 90000));
+    }
+
+    async function doesRoomExist(code) {
+      if (!isDbConfigured()) return false;
+      const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/rooms/${code}.json`;
+      const res = await fetch(url);
+      const data = await res.json();
+      return Boolean(data && typeof data === "object");
+    }
+
+    roomCodeInput.addEventListener("input", () => {
+      roomCodeInput.value = roomCodeInput.value.replace(/\D/g, "").slice(0, 6);
+    });
+
+    generateCodeBtn.addEventListener("click", async () => {
+      roomHint.textContent = "جاري توليد رقم غرفة غير متشابه...";
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const candidate = random5Or6DigitCode();
+        const exists = await doesRoomExist(candidate);
+        if (!exists) {
+          roomCodeInput.value = candidate;
+          roomHint.textContent = `تم توليد الرقم المتاح ${candidate} — اضغط "إنشاء غرفة جديدة" لحجزه مع زملائك.`;
+          return;
+        }
+      }
+      roomHint.textContent = "تعذر التحقق من الأرقام الآن، جرّب إدخال رقم من 5 أو 6 أرقام يدوياً.";
+    });
+
+    createRoomBtn.addEventListener("click", async () => {
+      const code = roomCodeInput.value.trim();
+      if (!isValidRoomCode(code)) {
+        roomHint.textContent = "أدخل أرقاماً فقط مكوّنة من 5 أو 6 خانات (مثال: 58392 أو 719402).";
+        return;
+      }
+      if (!isDbConfigured()) {
+        roomCode = code;
+        mode = "room";
+        updateArenaUI();
+        roomHint.textContent = `تم تحديد الغرفة رقم ${code} محلياً (اربط قاعدة البيانات للتحقق من عدم تكرار الأكواد عالمياً).`;
+        return;
+      }
+
+      createRoomBtn.disabled = true;
+      roomHint.textContent = "جاري التأكد من أن رقم الغرفة غير مستخدم...";
+      try {
+        const exists = await doesRoomExist(code);
+        if (exists) {
+          roomHint.textContent = `الرقم ${code} مستخدم لغرفة أخرى بالفعل! اختر رقماً آخر أو اضغط "توليد رقم".`;
+          return;
+        }
+
+        const creatorName = playerNameInput.value.trim() || "مشارك";
+        const roomMetaUrl = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/rooms/${code}/_meta.json`;
+        await fetch(roomMetaUrl, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            createdBy: creatorName,
+            createdAt: Date.now()
+          })
+        });
+
+        roomCode = code;
+        mode = "room";
+        updateArenaUI();
+        roomHint.textContent = `تم إنشاء الغرفة رقم ${code} بنجاح! شارك هذا الرقم مع زملائك للدخول.`;
+      } catch (e) {
+        roomHint.textContent = "تعذر التحقق من توفر الرقم حالياً، حاول مرة أخرى.";
+      } finally {
+        createRoomBtn.disabled = false;
+      }
+    });
+
+    joinRoomBtn.addEventListener("click", async () => {
+      const code = roomCodeInput.value.trim();
+      if (!isValidRoomCode(code)) {
+        roomHint.textContent = "أدخل رقم الغرفة المكون من 5 أو 6 أرقام بشكل صحيح.";
+        return;
+      }
+      roomCode = code;
+      mode = "room";
+      updateArenaUI();
+      roomHint.textContent = `تم الدخول إلى الغرفة رقم ${code}.`;
+    });
+
     function getArenaPath() {
       if (mode === "room" && roomCode) {
-        return `rooms/${sanitizeKey(roomCode)}`;
+        return `rooms/${roomCode}/members`;
       }
       return "public_leaderboard";
     }
 
     function updateArenaUI() {
       if (mode === "room" && roomCode) {
-        activeArenaLabel.textContent = `المنافسة الحالية: غرفة بكود خاص (${roomCode})`;
+        activeArenaLabel.textContent = `المنافسة الحالية: غرفة الزملاء رقم (${roomCode})`;
       } else {
         activeArenaLabel.textContent = "المنافسة الحالية: التنافس العام المفتوح";
       }
@@ -375,24 +1088,13 @@
       mode = "room";
       roomModeBtn.classList.add("active");
       publicModeBtn.classList.remove("active");
-      roomBox.style.display = "flex";
+      roomBox.style.display = "block";
       if (!roomCode) {
-        boardNote.textContent = "اكتب كود الغرفة واضغط دخول الغرفة للانضمام أو إنشاء مجموعة جديدة.";
-        leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--muted);">لم يتم اختيار كود غرفة بعد</td></tr>`;
+        boardNote.textContent = "أنشئ غرفة برقم من 5 أو 6 أرقام أو أدخل رقم غرفة أرسلها لك زميلك.";
+        leaderboardBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted);">لم يتم اختيار رقم غرفة بعد</td></tr>`;
       } else {
         updateArenaUI();
       }
-    });
-
-    joinRoomBtn.addEventListener("click", () => {
-      const code = roomCodeInput.value.trim().toUpperCase();
-      if (!code) {
-        boardNote.textContent = "الرجاء إدخال كود الغرفة أولاً.";
-        return;
-      }
-      roomCode = code;
-      mode = "room";
-      updateArenaUI();
     });
 
     // --- التعامل مع Firebase Realtime Database ---
@@ -400,31 +1102,58 @@
       return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("PUT_YOUR_FIREBASE_DATABASE_URL_HERE");
     }
 
+    async function sendPresenceHeartbeat() {
+      const username = playerNameInput.value.trim();
+      if (!isRunning || !username || !isDbConfigured()) return;
+      if (mode === "room" && !roomCode) return;
+
+      const safeUserKey = sanitizeKey(username);
+      const userUrl = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/${getArenaPath()}/${safeUserKey}.json`;
+      try {
+        await fetch(userUrl, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: username,
+            lastActiveAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    setInterval(sendPresenceHeartbeat, ACTIVE_HEARTBEAT_MS);
+
     async function completeSession(minutesToAdd) {
-      const name = playerNameInput.value.trim();
-      if (!name) {
-        timerStatus.textContent = "اكتب اسمك أولاً ليتم تسجيل نقاطك.";
+      const cleanMins = Math.max(1, Math.min(MAX_SESSION_MINUTES, Number(minutesToAdd) || 1));
+      addMinutesToChallenges(cleanMins);
+
+      const username = playerNameInput.value.trim();
+      if (!username) {
+        timerStatus.textContent = `أنهيت ${cleanMins} دقيقة! اكتب اسم المستخدم الخاص بك ليتم تسجيل نقاطك في التنافس.`;
         return;
       }
       if (mode === "room" && !roomCode) {
-        timerStatus.textContent = "أدخل كود الغرفة أولاً أو اختر التنافس العام.";
+        timerStatus.textContent = `أنهيت ${cleanMins} دقيقة! أنشئ أو ادخل غرفة برقم (5-6 أرقام) أو اختر التنافس العام.`;
         return;
       }
       if (!isDbConfigured()) {
-        timerStatus.textContent = `أنهيت ${minutesToAdd} دقيقة! أضف رابط Firebase DB داخل الكود لتفعيل التنافس المباشر بين الأجهزة.`;
+        timerStatus.textContent = `أنهيت ${cleanMins} دقيقة! أضف رابط Firebase DB داخل الكود لتفعيل التنافس المباشر بين الأجهزة.`;
         return;
       }
 
-      const safeUserKey = sanitizeKey(name);
+      const safeUserKey = sanitizeKey(username);
       const baseUrl = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/${getArenaPath()}/${safeUserKey}.json`;
 
       try {
         const res = await fetch(baseUrl);
-        const current = (await res.json()) || { name, minutes: 0, sessions: 0 };
+        const current = (await res.json()) || { name: username, minutes: 0, sessions: 0 };
+        const newTotalMinutes = (Number(current.minutes) || 0) + cleanMins;
         const updated = {
-          name,
-          minutes: (Number(current.minutes) || 0) + minutesToAdd,
+          name: username,
+          googleUid: googleUser ? googleUser.uid : null,
+          minutes: newTotalMinutes,
           sessions: (Number(current.sessions) || 0) + 1,
+          lastActiveAt: Date.now(),
           updatedAt: Date.now()
         };
 
@@ -434,7 +1163,8 @@
           body: JSON.stringify(updated)
         });
 
-        timerStatus.textContent = `ممتاز يا ${name}! تم إضافة ${minutesToAdd} دقيقة إلى رصيدك.`;
+        updateMyBadgeFromMinutes(newTotalMinutes);
+        timerStatus.textContent = `ممتاز يا ${username}! تم إضافة ${cleanMins} دقيقة إلى رصيدك.`;
         loadLeaderboard();
       } catch (err) {
         timerStatus.textContent = "تعذر الاتصال بقاعدة البيانات حالياً، تحقق من رابط Firebase وقواعد الأمان.";
@@ -446,7 +1176,7 @@
 
       if (!isDbConfigured()) {
         boardNote.textContent = "ملاحظة: ضع رابط FIREBASE_DB_URL داخل الكود لتظهر نتائج المشاركين من مختلف الأجهزة مباشرة.";
-        leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--muted);">بانتظار ربط قاعدة البيانات</td></tr>`;
+        leaderboardBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted);">بانتظار ربط قاعدة البيانات</td></tr>`;
         return;
       }
 
@@ -457,25 +1187,39 @@
         const res = await fetch(url);
         const data = await res.json();
         if (!data) {
-          leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--muted);">لا يوجد مشاركون بعد في هذه القائمة، كن الأول!</td></tr>`;
+          leaderboardBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted);">لا يوجد مشاركون بعد في هذه القائمة، كن الأول!</td></tr>`;
           return;
         }
 
-        const list = Object.values(data).sort((a, b) => (b.minutes || 0) - (a.minutes || 0));
+        const myNameKey = sanitizeKey(playerNameInput.value || "");
+        const now = Date.now();
+        const list = Object.entries(data)
+          .map(([key, item]) => ({ key, ...(item || {}) }))
+          .sort((a, b) => (b.minutes || 0) - (a.minutes || 0));
+
+        const me = list.find(entry => entry.key === myNameKey);
+        if (me) {
+          updateMyBadgeFromMinutes(me.minutes || 0);
+        }
+
         leaderboardBody.innerHTML = list.map((item, idx) => {
           const rank = idx + 1;
           const badgeClass = rank === 1 ? "top-1" : rank === 2 ? "top-2" : rank === 3 ? "top-3" : "";
+          const badgeInfo = getBadgeInfo(item.minutes || 0);
+          const isStudyingNow = item.lastActiveAt && (now - Number(item.lastActiveAt)) < 95000;
+          const liveHtml = isStudyingNow ? `<span class="live-dot" title="يدرس الآن"></span>` : "";
           return `
             <tr>
               <td><span class="rank-badge ${badgeClass}">${rank}</span></td>
-              <td>${escapeHtml(item.name || "مشارك")}</td>
+              <td>${liveHtml}${escapeHtml(item.name || "مشارك")}</td>
+              <td><span class="badge-pill ${badgeInfo.isGold ? "badge-gold" : ""}">${escapeHtml(badgeInfo.label)}</span></td>
               <td><strong>${Number(item.minutes) || 0}</strong> د</td>
               <td>${Number(item.sessions) || 0}</td>
             </tr>
           `;
         }).join("");
       } catch (e) {
-        leaderboardBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--danger);">تعذر تحميل لوحة المتصدرين</td></tr>`;
+        leaderboardBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--danger);">تعذر تحميل لوحة المتصدرين</td></tr>`;
       }
     }
 
@@ -531,7 +1275,10 @@
       if (e.key === "Enter") addTaskBtn.click();
     });
 
+    updateAuthUI();
+    renderStreak();
     renderTimer();
+    renderChallenges();
     saveAndRenderTasks();
     loadLeaderboard();
   </script>
