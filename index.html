@@ -68,25 +68,20 @@
       transition: opacity 0.15s;
     }
     button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-green { background: var(--accent); color: #052e16; }
     .btn-gray { background: #475569; }
     .btn-warn { background: var(--warn); color: #1c1917; }
-    .btn-google { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
     .btn-red { background: var(--danger); padding: 6px 10px; font-size: 0.82rem; }
 
-    .auth-box {
-      background: var(--card-2);
-      border: 1px solid #263244;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .auth-status {
-      font-size: 0.86rem;
+    .name-status {
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 8px;
+      margin-bottom: 10px;
       line-height: 1.5;
     }
+    .name-status.ok { color: #86efac; }
+    .name-status.err { color: #fca5a5; }
 
     .presets { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
     .preset-btn { background: #334155; color: var(--text); }
@@ -115,6 +110,12 @@
       border: 1px solid #263244;
       border-radius: 12px;
       padding: 12px;
+    }
+    .room-hint {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
     }
 
     .badge-pill {
@@ -279,37 +280,30 @@
   <div class="app">
     <div class="header">
       <h1>دِراستَك</h1>
-      <p>نظم وقتك ،وابدأ جلستك، وتنافس مع الآخرين
-              "dirasatak-jo" </p>
+      <p>حدّد وقتك (حتى 3 ساعات)، ابدأ جلستك، وتنافس مع الآخرين أو في غرفة أرقام خاصة</p>
     </div>
 
-    <!-- بطاقة الهوية وتسجيل الدخول ونوع التنافس -->
+    <!-- بطاقة الهوية ونوع التنافس -->
     <div class="card">
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <h2 class="card-title" style="margin: 0;">1. حسابك واسم المستخدم ونوع التنافس</h2>
+        <h2 class="card-title" style="margin: 0;">1. اسم المستخدم الفريد ونوع التنافس</h2>
         <div class="row" style="gap: 6px;">
           <span id="streakBadge" class="badge-pill">سلسلة: 0 يوم</span>
           <span id="userBadgeDisplay" class="badge-pill">أقل من 10 ساعات</span>
         </div>
       </div>
 
-      <div class="auth-box">
-        <div class="row" style="justify-content: space-between;">
-          <button id="googleSignInBtn" class="btn-google" type="button">Sign in with Google</button>
-          <button id="googleSignOutBtn" class="btn-gray" type="button" style="display: none;">Sign out Google</button>
-        </div>
-        <div id="authStatusText" class="auth-status">
-          يمكنك الربط بحساب جوجل لحفظ هويتك، أو كتابة اسم المستخدم الخاص بك مباشرة للظهور في التنافس.
-        </div>
+      <div class="row" style="margin-bottom: 8px;">
+        <input id="playerName" class="grow" type="text" maxlength="24" placeholder="اختر اسم مستخدم فريد (مثال: adam_jo)" />
+        <button id="claimNameBtn" class="btn-green" type="button">حجز الاسم</button>
       </div>
-
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="playerName" class="grow" type="text" maxlength="24" placeholder="اسم المستخدم الخاص في التنافس (مثال: adam_jo)" />
+      <div id="nameStatusText" class="name-status">
+        كل اسم مستخدم يُربط بجهاز واحد فقط ولا يمكن لأي شخص آخر استخدام نفس الاسم.
       </div>
 
       <div class="mode-bar">
-        <button id="publicModeBtn" class="mode-btn active" type="button">تنافس عام (الكل)</button>
-        <button id="roomModeBtn" class="mode-btn" type="button">غرفة خاصة  </button>
+        <button id="publicModeBtn" class="mode-btn active" type="button">التنافس العام (الكل)</button>
+        <button id="roomModeBtn" class="mode-btn" type="button">غرفة مع الزملاء (5 - 6 أرقام)</button>
       </div>
 
       <div id="roomBox" class="room-panel" style="display: none;">
@@ -320,7 +314,7 @@
             type="text"
             inputmode="numeric"
             maxlength="6"
-            placeholder="رقم الغرفة (5\6 أرقام، مثال: 48291)"
+            placeholder="رقم الغرفة (5 أو 6 أرقام، مثال: 48291)"
           />
           <button id="generateCodeBtn" class="btn-gray" type="button">توليد رقم</button>
         </div>
@@ -328,7 +322,7 @@
           <button id="createRoomBtn" class="btn-green" type="button">إنشاء غرفة جديدة</button>
           <button id="joinRoomBtn" type="button">دخول غرفة موجودة</button>
         </div>
-        <div id="roomHint" class="auth-status">
+        <div id="roomHint" class="room-hint">
           كود الغرفة يجب أن يكون من 5 أو 6 أرقام فقط، ولا يُسمح بإنشاء غرفة بكود مستخدم مسبقاً.
         </div>
       </div>
@@ -436,9 +430,9 @@
     <div class="modal-box">
       <span class="welcome-tag">دِراستَك • dirasatak-jo</span>
       <h3 id="welcomeTitle">أهلاً بك في مساحة تركيزك</h3>
-      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك  .</p>
+      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك في غرف أرقام خاصة أو في التنافس العام.</p>
       <div class="welcome-fields">
-        <input id="welcomeNameInput" type="text" maxlength="24" placeholder="اسم المستخدم (اختياري، مثال: adam_jo)" />
+        <input id="welcomeNameInput" type="text" maxlength="24" placeholder="اسم المستخدم الفريد (مثال: adam_jo)" />
         <input id="welcomeGoalInput" type="text" maxlength="70" placeholder="هدف جلستك اليوم (اختياري)" />
       </div>
       <div class="modal-actions">
@@ -456,10 +450,10 @@
   <div id="awayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h3>مرّت 20 دقيقة خارج تبويب المؤقت</h3>
-      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب؟ اختر ما يناسبك:</p>
+      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب (مثل حصة أو تصميم أو شغل)؟ اختر ما يناسبك:</p>
       <div class="modal-actions">
         <button id="modalContinueBtn" class="btn-green" type="button">أكمل (أتابع الدراسة)</button>
-        <button id="modalExternalFocusBtn" class="btn-warn" type="button">اعمل خارج الموقع حاليا </button>
+        <button id="modalExternalFocusBtn" class="btn-warn" type="button">مركز برا التبويب (حصة / تصميم / شغل)</button>
         <button id="modalPauseBtn" class="btn-gray" type="button">إيقاف المؤقت الآن</button>
       </div>
     </div>
@@ -471,37 +465,24 @@
       <h3 id="completionTitle">انتهى وقت الجلسة!</h3>
       <p id="completionSubtitle">ماذا أنجزت خلال هذه الجلسة؟ اختر لتحديد النقاط المستحقة:</p>
       <div id="completionActions" class="modal-actions">
-        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (100%)</button>
-        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (50%)</button>
-        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (0%)</button>
+        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (يُحسب كل الوقت)</button>
+        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (يُحسب نصف الوقت)</button>
+        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (لا يُحسب أي وقت)</button>
       </div>
       <div id="wisdomBox" class="quote-box"></div>
       <button id="closeWisdomBtn" class="btn-gray" type="button" style="display: none; margin-top: 12px; width: 100%;">إغلاق ومتابعة</button>
     </div>
   </div>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
   <script>
-    // 1) رابط Realtime Database الخاص بمشروعك:
     const FIREBASE_DB_URL = "https://dirasatak-jo-default-rtdb.firebaseio.com";
-
-    // 2) بيانات مشروعك من Firebase Console -> Project settings -> General -> Your apps:
-    const FIREBASE_WEB_CONFIG = {
-      apiKey: "AIzaSyD6GTl8xAbsexbeC-qKEs97ZPDvx2eqld0",
-      authDomain: "dirasatak-jo.firebaseapp.com",
-      databaseURL: FIREBASE_DB_URL,
-      projectId: "dirasatak-jo",
-      appId: "1:91805182683:web:30ee989ecf8e71f8f5fafe"
-    };
 
     const MAX_SESSION_MINUTES = 180;
     const AWAY_CHECK_MS = 20 * 60 * 1000;
     const ROOM_CODE_REGEX = /^\d{5,6}$/;
     const ACTIVE_HEARTBEAT_MS = 60 * 1000;
     const HIDE_WELCOME_KEY = "dirasatak_hide_welcome";
+    const DEVICE_TOKEN_KEY = "dirasatak_device_token";
 
     const TIME_QUOTES = [
       "«الوقت كالسيف إن لم تقطعه قطعك» — خطوة صغيرة الآن أفضل من تأجيل طويل يثقل كاهلك لاحقاً.",
@@ -511,30 +492,20 @@
       "الإنجاز الحقيقي لا يحتاج إلى وقت خارق، بل إلى استمرارية صادقة وابتعاد عن التأجيل."
     ];
 
-    // --- تهيئة Firebase Auth ---
-    let firebaseAuth = null;
-    let googleUser = null;
-
-    function isAuthConfigured() {
-      return (
-        typeof firebase !== "undefined" &&
-        FIREBASE_WEB_CONFIG.apiKey &&
-        !FIREBASE_WEB_CONFIG.apiKey.includes("PUT_YOUR_FIREBASE_API_KEY_HERE")
-      );
-    }
-
-    if (isAuthConfigured()) {
-      try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(FIREBASE_WEB_CONFIG);
-        }
-        firebaseAuth = firebase.auth();
-      } catch (e) {
-        firebaseAuth = null;
+    function getOrCreateDeviceToken() {
+      let token = localStorage.getItem(DEVICE_TOKEN_KEY);
+      if (!token || token.length < 12) {
+        const randPart = (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+        token = `dev_${randPart}`;
+        localStorage.setItem(DEVICE_TOKEN_KEY, token);
       }
+      return token;
     }
 
-    // --- الحالة العامة ---
+    const DEVICE_TOKEN = getOrCreateDeviceToken();
+
     let selectedMinutes = 25;
     let remainingSeconds = selectedMinutes * 60;
     let intervalId = null;
@@ -550,11 +521,10 @@
     let mode = "public";
     let roomCode = "";
 
-    const googleSignInBtn = document.getElementById("googleSignInBtn");
-    const googleSignOutBtn = document.getElementById("googleSignOutBtn");
-    const authStatusText = document.getElementById("authStatusText");
-
     const playerNameInput = document.getElementById("playerName");
+    const claimNameBtn = document.getElementById("claimNameBtn");
+    const nameStatusText = document.getElementById("nameStatusText");
+
     const streakBadge = document.getElementById("streakBadge");
     const userBadgeDisplay = document.getElementById("userBadgeDisplay");
     const publicModeBtn = document.getElementById("publicModeBtn");
@@ -607,7 +577,6 @@
     const wisdomBox = document.getElementById("wisdomBox");
     const closeWisdomBtn = document.getElementById("closeWisdomBtn");
 
-    // --- صوت هادئ عند انتهاء الوقت ---
     function playGentleChime() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -633,58 +602,78 @@
       } catch (e) {}
     }
 
-    // --- تسجيل الدخول بحساب جوجل ---
-    function updateAuthUI() {
-      if (googleUser) {
-        googleSignInBtn.style.display = "none";
-        googleSignOutBtn.style.display = "inline-block";
-        authStatusText.textContent = `مربوط بحساب جوجل: ${googleUser.email || googleUser.displayName || "حساب نشط"} — اسم المستخدم الظاهر في التنافس هو ما تكتبه بالأسفل.`;
-      } else {
-        googleSignInBtn.style.display = "inline-block";
-        googleSignOutBtn.style.display = "none";
-        authStatusText.textContent = isAuthConfigured()
-          ? "يمكنك تسجيل الدخول بحساب جوجل لربط هويتك، ثم تحديد اسم المستخدم الخاص بك في التنافس."
-          : "ملاحظة: أضف apiKey و appId في FIREBASE_WEB_CONFIG لتفعيل زر جوجل؛ ويعمل اسم المستخدم مباشرة الآن.";
-      }
+    function sanitizeKey(str) {
+      return str.trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
     }
 
-    googleSignInBtn.addEventListener("click", async () => {
-      if (!firebaseAuth) {
-        authStatusText.textContent = "أضف بيانات مشروعك داخل وفعّل Google  .";
-        return;
+    function setNameFeedback(msg, type = "") {
+      nameStatusText.textContent = msg;
+      nameStatusText.className = "name-status" + (type ? ` ${type}` : "");
+    }
+
+    function isDbConfigured() {
+      return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("PUT_YOUR_FIREBASE_DATABASE_URL_HERE");
+    }
+
+    async function verifyAndClaimUsername(rawName, silentWhenOwned = false) {
+      const cleanName = String(rawName || "").trim();
+      if (!cleanName) {
+        setNameFeedback("اكتب اسم مستخدم أولاً (من 1 إلى 24 حرفاً).", "err");
+        return false;
       }
+      if (!isDbConfigured()) {
+        localStorage.setItem("dirasatak_name", cleanName);
+        setNameFeedback(`تم حفظ الاسم «${cleanName}» محلياً.`, "ok");
+        return true;
+      }
+
+      const safeKey = sanitizeKey(cleanName);
+      const claimUrl = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/usernames/${safeKey}.json`;
+
       try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        const result = await firebaseAuth.signInWithPopup(provider);
-        googleUser = result.user;
-        if (!playerNameInput.value.trim() && googleUser.displayName) {
-          const suggested = googleUser.displayName.trim().slice(0, 24);
-          playerNameInput.value = suggested;
-          localStorage.setItem("dirasatak_name", suggested);
+        const res = await fetch(claimUrl);
+        const existing = await res.json();
+
+        if (existing && existing.ownerToken && existing.ownerToken !== DEVICE_TOKEN) {
+          setNameFeedback(`الاسم «${cleanName}» محجوز لطالب آخر بالفعل! اختر اسماً مختلفاً (مثل ${cleanName}_2).`, "err");
+          return false;
         }
-        updateAuthUI();
-        loadLeaderboard();
-      } catch (err) {
-        authStatusText.textContent = "تعذر تسجيل الدخول بحساب جوجل. ";
-      }
-    });
 
-    googleSignOutBtn.addEventListener("click", async () => {
-      if (firebaseAuth && googleUser) {
-        await firebaseAuth.signOut();
-      }
-      googleUser = null;
-      updateAuthUI();
-    });
+        if (!existing) {
+          const putRes = await fetch(claimUrl, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: cleanName,
+              ownerToken: DEVICE_TOKEN,
+              claimedAt: Date.now()
+            })
+          });
+          if (!putRes.ok) {
+            setNameFeedback(`الاسم «${cleanName}» محجوز بالفعل لطالب آخر! اختر اسماً غير مستخدم.`, "err");
+            return false;
+          }
+        }
 
-    if (firebaseAuth) {
-      firebaseAuth.onAuthStateChanged(user => {
-        googleUser = user || null;
-        updateAuthUI();
-      });
+        localStorage.setItem("dirasatak_name", cleanName);
+        if (!silentWhenOwned) {
+          setNameFeedback(`تم تأكيد وحجز الاسم «${cleanName}» لحسابك بنجاح.`, "ok");
+        }
+        return true;
+      } catch (e) {
+        setNameFeedback("تعذر التحقق من توفر الاسم حالياً، تأكد من الاتصال بالإنترنت.", "err");
+        return false;
+      }
     }
 
-    // --- الأوسمة كل 10 ساعات ---
+    claimNameBtn.addEventListener("click", async () => {
+      claimNameBtn.disabled = true;
+      setNameFeedback("جاري التحقق من توفر الاسم وحجزه...");
+      await verifyAndClaimUsername(playerNameInput.value, false);
+      claimNameBtn.disabled = false;
+      loadLeaderboard();
+    });
+
     function getBadgeInfo(totalMinutes) {
       const mins = Number(totalMinutes) || 0;
       const tiers = Math.floor(mins / 600);
@@ -701,7 +690,6 @@
       userBadgeDisplay.classList.toggle("badge-gold", info.isGold);
     }
 
-    // --- التحديات وسلسلة الأيام المتتالية (Streak) ---
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -786,11 +774,7 @@
     }
 
     playerNameInput.value = localStorage.getItem("dirasatak_name") || "";
-    playerNameInput.addEventListener("input", () => {
-      localStorage.setItem("dirasatak_name", playerNameInput.value.trim());
-    });
 
-    // --- صفحة الترحيب ---
     function closeWelcomeModal() {
       if (welcomeDontShowAgain.checked) {
         localStorage.setItem(HIDE_WELCOME_KEY, "1");
@@ -798,19 +782,24 @@
       welcomeModal.classList.remove("show");
     }
 
-    welcomeStartBtn.addEventListener("click", () => {
+    welcomeStartBtn.addEventListener("click", async () => {
       const nameVal = welcomeNameInput.value.trim();
       const goalVal = welcomeGoalInput.value.trim();
-      if (nameVal) {
-        playerNameInput.value = nameVal;
-        localStorage.setItem("dirasatak_name", nameVal);
-      }
       if (goalVal) {
         sessionGoalInput.value = goalVal;
       }
-      closeWelcomeModal();
       if (nameVal) {
-        startTimer();
+        playerNameInput.value = nameVal;
+        const ok = await verifyAndClaimUsername(nameVal, false);
+        if (!ok) {
+          closeWelcomeModal();
+          playerNameInput.focus();
+          return;
+        }
+        closeWelcomeModal();
+        await startTimer();
+      } else {
+        closeWelcomeModal();
       }
     });
 
@@ -917,13 +906,24 @@
       }
     }
 
-    function startTimer() {
+    async function startTimer() {
       if (isRunning) return;
-      if (!playerNameInput.value.trim()) {
-        timerStatus.textContent = "اكتب اسم المستخدم الخاص بك أولاً حتى تُحسب دقائقك في التنافس.";
+      const rawName = playerNameInput.value.trim();
+      if (!rawName) {
+        timerStatus.textContent = "اكتب اسم مستخدم فريد أولاً حتى تُحسب دقائقك في التنافس.";
         playerNameInput.focus();
         return;
       }
+
+      startPauseBtn.disabled = true;
+      const nameAllowed = await verifyAndClaimUsername(rawName, true);
+      startPauseBtn.disabled = false;
+      if (!nameAllowed) {
+        timerStatus.textContent = "هذا الاسم محجوز لطالب آخر؛ غيّر اسم المستخدم في الأعلى ثم اضغط ابدأ.";
+        playerNameInput.focus();
+        return;
+      }
+
       if (remainingSeconds <= 0) {
         remainingSeconds = selectedMinutes * 60;
       }
@@ -998,7 +998,6 @@
       completionModal.classList.remove("show");
     });
 
-    // --- مراقبة مغادرة التبويب والتنبيه بعد 20 دقيقة ---
     function checkAwayDurationAndPrompt() {
       if (!isRunning || !hiddenSince || awayPromptShownForCurrentAbsence) return;
       const elapsedAway = Date.now() - hiddenSince;
@@ -1051,11 +1050,6 @@
       timerStatus.textContent = "تم إيقاف المؤقت بناءً على اختيارك.";
     });
 
-    // --- أوضاع التنافس (عام / غرفة أرقام 5-6 خانات غير متشابهة) ---
-    function sanitizeKey(str) {
-      return str.trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
-    }
-
     function isValidRoomCode(code) {
       return ROOM_CODE_REGEX.test(String(code || "").trim());
     }
@@ -1104,7 +1098,7 @@
         roomCode = code;
         mode = "room";
         updateArenaUI();
-        roomHint.textContent = `تم تحديد الغرفة رقم ${code} محلياً (اربط قاعدة البيانات للتحقق من عدم تكرار الأكواد عالمياً).`;
+        roomHint.textContent = `تم تحديد الغرفة رقم ${code} محلياً.`;
         return;
       }
 
@@ -1188,11 +1182,6 @@
       }
     });
 
-    // --- التعامل مع Firebase Realtime Database ---
-    function isDbConfigured() {
-      return FIREBASE_DB_URL && !FIREBASE_DB_URL.includes("PUT_YOUR_FIREBASE_DATABASE_URL_HERE");
-    }
-
     async function sendPresenceHeartbeat() {
       const username = playerNameInput.value.trim();
       if (!isRunning || !username || !isDbConfigured()) return;
@@ -1201,12 +1190,20 @@
       const safeUserKey = sanitizeKey(username);
       const userUrl = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/${getArenaPath()}/${safeUserKey}.json`;
       try {
+        const res = await fetch(userUrl);
+        const current = (await res.json()) || {};
+        if (current.ownerToken && current.ownerToken !== DEVICE_TOKEN) return;
+
         await fetch(userUrl, {
-          method: "PATCH",
+          method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: username,
-            lastActiveAt: Date.now()
+            ownerToken: DEVICE_TOKEN,
+            minutes: Number(current.minutes) || 0,
+            sessions: Number(current.sessions) || 0,
+            lastActiveAt: Date.now(),
+            updatedAt: Date.now()
           })
         });
       } catch (e) {}
@@ -1228,7 +1225,13 @@
         return;
       }
       if (!isDbConfigured()) {
-        timerStatus.textContent = `أنهيت ${cleanMins} دقيقة! أضف رابط Firebase DB داخل الكود لتفعيل التنافس المباشر بين الأجهزة.`;
+        timerStatus.textContent = `أنهيت ${cleanMins} دقيقة!`;
+        return;
+      }
+
+      const nameAllowed = await verifyAndClaimUsername(username, true);
+      if (!nameAllowed) {
+        timerStatus.textContent = `الاسم «${username}» محجوز لطالب آخر! غيّر الاسم ثم اضغط تحديث لحفظ نقاطك.`;
         return;
       }
 
@@ -1238,38 +1241,42 @@
       try {
         const res = await fetch(baseUrl);
         const current = (await res.json()) || { name: username, minutes: 0, sessions: 0 };
+        if (current.ownerToken && current.ownerToken !== DEVICE_TOKEN) {
+          setNameFeedback(`الاسم «${username}» محجوز لطالب آخر! اختر اسماً مختلفاً.`, "err");
+          return;
+        }
+
         const newTotalMinutes = (Number(current.minutes) || 0) + cleanMins;
         const updated = {
           name: username,
-          googleUid: googleUser ? googleUser.uid : null,
+          ownerToken: DEVICE_TOKEN,
           minutes: newTotalMinutes,
           sessions: (Number(current.sessions) || 0) + 1,
           lastActiveAt: Date.now(),
           updatedAt: Date.now()
         };
 
-        await fetch(baseUrl, {
+        const saveRes = await fetch(baseUrl, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(updated)
         });
 
+        if (!saveRes.ok) {
+          timerStatus.textContent = "تعذر حفظ النقاط لأن الاسم مملوك لجهاز آخر.";
+          return;
+        }
+
         updateMyBadgeFromMinutes(newTotalMinutes);
         timerStatus.textContent = `ممتاز يا ${username}! تم إضافة ${cleanMins} دقيقة إلى رصيدك.`;
         loadLeaderboard();
       } catch (err) {
-        timerStatus.textContent = "تعذر الاتصال بقاعدة البيانات حالياً، تحقق من رابط Firebase وقواعد الأمان.";
+        timerStatus.textContent = "تعذر الاتصال بقاعدة البيانات حالياً، تحقق من الإنترنت وقواعد الأمان.";
       }
     }
 
     async function loadLeaderboard() {
       if (mode === "room" && !roomCode) return;
-
-      if (!isDbConfigured()) {
-        boardNote.textContent = "ملاحظة: ضع رابط FIREBASE_DB_URL داخل الكود لتظهر نتائج المشاركين من مختلف الأجهزة مباشرة.";
-        leaderboardBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color: var(--muted);">بانتظار ربط قاعدة البيانات</td></tr>`;
-        return;
-      }
 
       boardNote.textContent = "";
       const url = `${FIREBASE_DB_URL.replace(/\/+$/, "")}/${getArenaPath()}.json`;
@@ -1322,7 +1329,6 @@
 
     refreshBoardBtn.addEventListener("click", loadLeaderboard);
 
-    // --- قائمة المهام المحلية ---
     const taskInput = document.getElementById("taskInput");
     const addTaskBtn = document.getElementById("addTaskBtn");
     const taskList = document.getElementById("taskList");
@@ -1366,7 +1372,9 @@
       if (e.key === "Enter") addTaskBtn.click();
     });
 
-    updateAuthUI();
+    if (playerNameInput.value.trim()) {
+      verifyAndClaimUsername(playerNameInput.value.trim(), true);
+    }
     renderStreak();
     renderTimer();
     renderChallenges();
