@@ -650,7 +650,7 @@
 
     googleSignInBtn.addEventListener("click", async () => {
       if (!firebaseAuth) {
-        authStatusText.textContent = "أضف بيانات مشروعك داخل FIREBASE_WEB_CONFIG وفعّل Google Sign-In في Firebase Console أولاً.";
+        authStatusText.textContent = "أضف بيانات مشروعك داخل وفعّل Google  .";
         return;
       }
       try {
@@ -665,7 +665,7 @@
         updateAuthUI();
         loadLeaderboard();
       } catch (err) {
-        authStatusText.textContent = "تعذر تسجيل الدخول بحساب جوجل؛ تأكد من تفعيل Google في Authentication وAuthorized domains.";
+        authStatusText.textContent = "تعذر تسجيل الدخول بحساب جوجل. ";
       }
     });
 
