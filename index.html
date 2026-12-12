@@ -279,7 +279,8 @@
   <div class="app">
     <div class="header">
       <h1>دِراستَك</h1>
-      <p>حدّد وقتك (حتى 3 ساعات)، ابدأ جلستك، وتنافس مع الآخرين أو في غرفة أرقام خاصة</p>
+      <p>نظم وقتك ،وابدأ جلستك، وتنافس مع الآخرين
+              "dirasatak-jo" </p>
     </div>
 
     <!-- بطاقة الهوية وتسجيل الدخول ونوع التنافس -->
@@ -294,8 +295,8 @@
 
       <div class="auth-box">
         <div class="row" style="justify-content: space-between;">
-          <button id="googleSignInBtn" class="btn-google" type="button">تسجيل الدخول بحساب جوجل</button>
-          <button id="googleSignOutBtn" class="btn-gray" type="button" style="display: none;">تسجيل الخروج</button>
+          <button id="googleSignInBtn" class="btn-google" type="button">Sign in with Google</button>
+          <button id="googleSignOutBtn" class="btn-gray" type="button" style="display: none;">Sign out Google</button>
         </div>
         <div id="authStatusText" class="auth-status">
           يمكنك الربط بحساب جوجل لحفظ هويتك، أو كتابة اسم المستخدم الخاص بك مباشرة للظهور في التنافس.
@@ -307,8 +308,8 @@
       </div>
 
       <div class="mode-bar">
-        <button id="publicModeBtn" class="mode-btn active" type="button">التنافس العام (الكل)</button>
-        <button id="roomModeBtn" class="mode-btn" type="button">غرفة مع الزملاء (5 - 6 أرقام)</button>
+        <button id="publicModeBtn" class="mode-btn active" type="button">تنافس عام (الكل)</button>
+        <button id="roomModeBtn" class="mode-btn" type="button">غرفة خاصة  </button>
       </div>
 
       <div id="roomBox" class="room-panel" style="display: none;">
@@ -319,7 +320,7 @@
             type="text"
             inputmode="numeric"
             maxlength="6"
-            placeholder="رقم الغرفة (5 أو 6 أرقام، مثال: 48291)"
+            placeholder="رقم الغرفة (5\6 أرقام، مثال: 48291)"
           />
           <button id="generateCodeBtn" class="btn-gray" type="button">توليد رقم</button>
         </div>
@@ -435,7 +436,7 @@
     <div class="modal-box">
       <span class="welcome-tag">دِراستَك • dirasatak-jo</span>
       <h3 id="welcomeTitle">أهلاً بك في مساحة تركيزك</h3>
-      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك في غرف أرقام خاصة أو في التنافس العام.</p>
+      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك  .</p>
       <div class="welcome-fields">
         <input id="welcomeNameInput" type="text" maxlength="24" placeholder="اسم المستخدم (اختياري، مثال: adam_jo)" />
         <input id="welcomeGoalInput" type="text" maxlength="70" placeholder="هدف جلستك اليوم (اختياري)" />
@@ -455,10 +456,10 @@
   <div id="awayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h3>مرّت 20 دقيقة خارج تبويب المؤقت</h3>
-      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب (مثل حصة أو تصميم أو شغل)؟ اختر ما يناسبك:</p>
+      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب؟ اختر ما يناسبك:</p>
       <div class="modal-actions">
         <button id="modalContinueBtn" class="btn-green" type="button">أكمل (أتابع الدراسة)</button>
-        <button id="modalExternalFocusBtn" class="btn-warn" type="button">مركز برا التبويب (حصة / تصميم / شغل)</button>
+        <button id="modalExternalFocusBtn" class="btn-warn" type="button">اعمل خارج الموقع حاليا </button>
         <button id="modalPauseBtn" class="btn-gray" type="button">إيقاف المؤقت الآن</button>
       </div>
     </div>
@@ -470,9 +471,9 @@
       <h3 id="completionTitle">انتهى وقت الجلسة!</h3>
       <p id="completionSubtitle">ماذا أنجزت خلال هذه الجلسة؟ اختر لتحديد النقاط المستحقة:</p>
       <div id="completionActions" class="modal-actions">
-        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (يُحسب كل الوقت)</button>
-        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (يُحسب نصف الوقت)</button>
-        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (لا يُحسب أي وقت)</button>
+        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (100%)</button>
+        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (50%)</button>
+        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (0%)</button>
       </div>
       <div id="wisdomBox" class="quote-box"></div>
       <button id="closeWisdomBtn" class="btn-gray" type="button" style="display: none; margin-top: 12px; width: 100%;">إغلاق ومتابعة</button>
