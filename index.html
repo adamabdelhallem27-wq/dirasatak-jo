@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dirasatak-jo | دراستك — مؤقت الدراسة ولوحة المتصدرين</title>
+  <title>dirasatak-jo | دراستك — مؤقت الدراسة </title>
   <meta name="description" content="dirasatak-jo (دراستك) - منصة مؤقت الدراسة والتنافس المباشر ولوحة المتصدرين لطلاب التوجيهي والدراسة الجماعية." />
   <meta name="keywords" content="dirasatak-jo, dirasatak, دراستك, مؤقت دراسة, توجيهي, لوحة المتصدرين" />
   <style>
@@ -280,7 +280,7 @@
   <div class="app">
     <div class="header">
       <h1>دِراستَك</h1>
-      <p>حدّد وقتك (حتى 3 ساعات)، ابدأ جلستك، وتنافس مع الآخرين أو في غرفة أرقام خاصة</p>
+      <p>حدّد وقتك، ابدأ جلستك، وتنافس مع الآخرين</p>
     </div>
 
     <!-- بطاقة الهوية ونوع التنافس -->
@@ -302,8 +302,8 @@
       </div>
 
       <div class="mode-bar">
-        <button id="publicModeBtn" class="mode-btn active" type="button">التنافس العام (الكل)</button>
-        <button id="roomModeBtn" class="mode-btn" type="button">غرفة مع الزملاء (5 - 6 أرقام)</button>
+        <button id="publicModeBtn" class="mode-btn active" type="button">التنافس العام </button>
+        <button id="roomModeBtn" class="mode-btn" type="button">غرفة مع الزملاء </button>
       </div>
 
       <div id="roomBox" class="room-panel" style="display: none;">
@@ -366,8 +366,8 @@
 
       <div class="challenge-item">
         <div class="challenge-top">
-          <span><strong>تحدي اليوم:</strong> أتمم 60 دقيقة دراسة اليوم</span>
-          <span id="dailyChallengeText">0 / 60 د</span>
+          <span><strong>تحدي اليوم:</strong> أتمم 120 دقيقة دراسة اليوم</span>
+          <span id="dailyChallengeText">0 / 120 د</span>
         </div>
         <div class="progress-track">
           <div id="dailyProgressBar" class="progress-fill"></div>
@@ -376,8 +376,8 @@
 
       <div class="challenge-item" style="margin-bottom: 0;">
         <div class="challenge-top">
-          <span><strong>تحدي الأسبوع:</strong> أتمم 300 دقيقة (5 ساعات) هذا الأسبوع</span>
-          <span id="weeklyChallengeText">0 / 300 د</span>
+          <span><strong>تحدي الأسبوع:</strong> أتمم 1200 دقيقة (20 ساعات) هذا الأسبوع</span>
+          <span id="weeklyChallengeText">0 / 1200 د</span>
         </div>
         <div class="progress-track">
           <div id="weeklyProgressBar" class="progress-fill"></div>
@@ -422,7 +422,7 @@
       <ul id="taskList" class="task-list"></ul>
     </div>
 
-    <div class="footer">دِراستَك — التنافس المباشر يعتمد على قاعدة البيانات المربوطة، والمهام والتحديات والسلسلة محفوظة على جهازك.</div>
+    <div class="footer">دِراستَك-جو *مجانية بالكامل 2009توجيهي A_M_09 _ِ.</div>
   </div>
 
   <!-- صفحة ترحيب عند الدخول -->
@@ -430,7 +430,7 @@
     <div class="modal-box">
       <span class="welcome-tag">دِراستَك • dirasatak-jo</span>
       <h3 id="welcomeTitle">أهلاً بك في مساحة تركيزك</h3>
-      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك في غرف أرقام خاصة أو في التنافس العام.</p>
+      <p>رتّب وقتك، راقب سلسلة أيامك وتحدياتك، وتنافس مع زملائك .</p>
       <div class="welcome-fields">
         <input id="welcomeNameInput" type="text" maxlength="24" placeholder="اسم المستخدم الفريد (مثال: adam_jo)" />
         <input id="welcomeGoalInput" type="text" maxlength="70" placeholder="هدف جلستك اليوم (اختياري)" />
@@ -450,10 +450,10 @@
   <div id="awayModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h3>مرّت 20 دقيقة خارج تبويب المؤقت</h3>
-      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب (مثل حصة أو تصميم أو شغل)؟ اختر ما يناسبك:</p>
+      <p>هل ما زلت متابعاً، أم أنك مركز في أمر آخر خارج التبويب ؟ اختر ما يناسبك:</p>
       <div class="modal-actions">
         <button id="modalContinueBtn" class="btn-green" type="button">أكمل (أتابع الدراسة)</button>
-        <button id="modalExternalFocusBtn" class="btn-warn" type="button">مركز برا التبويب (حصة / تصميم / شغل)</button>
+        <button id="modalExternalFocusBtn" class="btn-warn" type="button">بحضر حصة </button>
         <button id="modalPauseBtn" class="btn-gray" type="button">إيقاف المؤقت الآن</button>
       </div>
     </div>
@@ -465,9 +465,9 @@
       <h3 id="completionTitle">انتهى وقت الجلسة!</h3>
       <p id="completionSubtitle">ماذا أنجزت خلال هذه الجلسة؟ اختر لتحديد النقاط المستحقة:</p>
       <div id="completionActions" class="modal-actions">
-        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (يُحسب كل الوقت)</button>
-        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (يُحسب نصف الوقت)</button>
-        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (لا يُحسب أي وقت)</button>
+        <button id="completeFullBtn" class="btn-green" type="button">أتممت المهمة كاملة (100%)</button>
+        <button id="completeHalfBtn" class="btn-warn" type="button">أتممت نصفها (50%)</button>
+        <button id="completeNoneBtn" class="btn-red" type="button" style="padding: 10px 14px; font-size: 0.92rem;">لم أتممها (0%)</button>
       </div>
       <div id="wisdomBox" class="quote-box"></div>
       <button id="closeWisdomBtn" class="btn-gray" type="button" style="display: none; margin-top: 12px; width: 100%;">إغلاق ومتابعة</button>
@@ -884,7 +884,7 @@
       completeFullBtn.textContent = `أتممت المهمة كاملة (يُحسب ${pendingSessionMinutes} د)`;
       const halfMins = Math.max(1, Math.round(pendingSessionMinutes / 2));
       completeHalfBtn.textContent = `أتممت نصفها (يُحسب ${halfMins} د)`;
-      completeNoneBtn.textContent = "لم أتممها (لا يُحسب أي وقت + حكمة)";
+      completeNoneBtn.textContent = "لم أتممها (لا يُحسب أي وقت )";
 
       completionActions.style.display = "flex";
       wisdomBox.style.display = "none";
