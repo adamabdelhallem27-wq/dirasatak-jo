@@ -366,8 +366,8 @@
 
       <div class="challenge-item">
         <div class="challenge-top">
-          <span><strong>تحدي اليوم:</strong> أتمم 120 دقيقة دراسة اليوم</span>
-          <span id="dailyChallengeText">0 / 120د</span>
+          <span><strong>تحدي اليوم:</strong> أتمم 180 دقيقة (3ساعات) دراسة اليوم</span>
+          <span id="dailyChallengeText">0 / 180د</span>
         </div>
         <div class="progress-track">
           <div id="dailyProgressBar" class="progress-fill"></div>
@@ -768,8 +768,8 @@
 
     function renderChallenges() {
       const { dailyMins, weeklyMins } = getChallengeProgress();
-      const dailyGoal = 60;
-      const weeklyGoal = 300;
+      const dailyGoal = 180;
+      const weeklyGoal = 1200;
 
       dailyChallengeText.textContent = `${dailyMins} / ${dailyGoal} د`;
       weeklyChallengeText.textContent = `${weeklyMins} / ${weeklyGoal} د`;
